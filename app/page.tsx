@@ -86,7 +86,7 @@ const skillsData = {
 };
 
 const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=bimalpb123@gmail.com";
-const linkedinUrl = "https://in.linkedin.com/in/bimal-p-b-b83065265";
+const linkedinUrl = "https://www.linkedin.com/in/bimalpb/";
 const githubUrl = "https://github.com/Bimal-Prakash";
 
 
