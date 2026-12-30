@@ -1335,6 +1335,69 @@ a.curtain-info-val:hover {
   line-height: 1.08;
 }
 
+.arch-top-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.arch-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.arch-flow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 12px 0;
+}
+
+.arch-step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arch-node {
+  width: 100%;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(13, 13, 13, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+}
+
+.arch-node.is-accent {
+  background: rgba(235, 79, 28, 0.28);
+  border-color: rgba(244, 102, 36, 0.72);
+  color: #ffffff;
+}
+
+.arch-arrow {
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 2px 0;
+}
+
 /* ═══ PROCESS ROW (4 DARK CARDS) ═══ */
 .process-section {
   background: var(--light);
@@ -2127,7 +2190,7 @@ a.curtain-info-val:hover {
 
   .stack-preview {
     padding: 18px;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
   }
 
   .process-grid,

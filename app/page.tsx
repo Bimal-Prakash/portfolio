@@ -58,6 +58,7 @@ interface Project {
   statusLabel?: string;
   stack: string[];
   bullets: string[];
+  arch: { label: string; highlight?: boolean }[];
   href?: string;
 }
 
@@ -70,8 +71,14 @@ const PROJECTS: Project[] = [
     previewLine: "Dual-LLM grounded document Q&A with failure testing",
     stack: ["Python", "LangGraph", "FastAPI", "ChromaDB", "React"],
     bullets: [
-      "Built a document Q&A system that asks two LLMs in parallel, checks their answers against the uploaded files, and declines to answer when evidence is missing.",
-      "Wrote test cases for made-up facts, prompt injection, conflicting sources, empty search results, and model failures.",
+      "Built a document Q&A system that queries 2 LLMs in parallel, verifies answers against uploaded files, and declines when evidence is missing.",
+      "Wrote test cases across 5 failure modes: hallucinations, prompt injection, conflicting sources, empty retrieval, and model failures.",
+    ],
+    arch: [
+      { label: "Docs → ChromaDB" },
+      { label: "2× Parallel LLMs", highlight: true },
+      { label: "Grounding Check" },
+      { label: "Answer or Decline" },
     ],
     href: "https://github.com/Bimal-Prakash/RagObot",
   },
@@ -83,8 +90,14 @@ const PROJECTS: Project[] = [
     previewLine: "Privacy-first Windows assistant powered by Ollama",
     stack: ["Python", "FastAPI", "Ollama", "ChromaDB", "SQLite"],
     bullets: [
-      "Built a voice-controlled Windows agent running on a local LLM with registered tools to control apps, search files, change system settings, and recall past context.",
-      "Added confirmation gates before sensitive actions and redaction of passwords, card numbers, and phone numbers from logs and saved memory.",
+      "Built a voice-controlled Windows agent on a local LLM, structured into 4 core classes (speech, memory, routing, tools) for apps, files, and settings.",
+      "Added confirmation gates before sensitive actions and redaction for 3 PII types (passwords, card numbers, phone numbers) in logs and memory.",
+    ],
+    arch: [
+      { label: "Voice → Router" },
+      { label: "Ollama + 4 Modules", highlight: true },
+      { label: "Confirm Gate" },
+      { label: "3× PII Redaction" },
     ],
     href: "https://github.com/Bimal-Prakash/assistant",
   },
@@ -98,8 +111,14 @@ const PROJECTS: Project[] = [
     statusLabel: "Private Repo",
     stack: ["TypeScript", "Next.js", "PostgreSQL", "LiveKit"],
     bullets: [
-      "Improved a voice agent that interviews candidates: prevented transcript loss when requests fail, and matched late or follow-up answers to the right question.",
-      "Wrote tests ensuring the LLM quotes only what the candidate said, cannot change score weights, and ignores hidden instructions in answers.",
+      "Hardened a voice interviewing agent against failed requests to prevent transcript loss, matching late or follow-up answers back to the right question.",
+      "Wrote 3 safety eval checks: quotes only candidate speech, locks score weights, and ignores prompt instructions hidden in answers.",
+    ],
+    arch: [
+      { label: "LiveKit Voice Stream" },
+      { label: "Transcript Recovery" },
+      { label: "3× Safety Evals", highlight: true },
+      { label: "PostgreSQL Score" },
     ],
   },
   {
@@ -112,7 +131,13 @@ const PROJECTS: Project[] = [
     statusLabel: "Freelance · Private",
     stack: ["React Native", "TypeScript", "ML Kit", "Gemini"],
     bullets: [
-      "Built a mobile app for Hajj and Umrah pilgrims with an AI chatbot, offline translation between languages, and camera text translation.",
+      "Built a mobile companion app for Hajj and Umrah pilgrims combining 3 AI flows: a Gemini chatbot, offline translation, and camera text OCR.",
+    ],
+    arch: [
+      { label: "Camera / Text Input" },
+      { label: "ML Kit Offline OCR", highlight: true },
+      { label: "Gemini AI Assistant" },
+      { label: "Multilingual Output" },
     ],
   },
 ];
@@ -158,7 +183,7 @@ const EXPERIENCE = [
     date: "01/2026 — 08/2026",
     location: "Mangaluru",
     points: [
-      "Built a code analyzer that runs and checks solutions in C, C++, Java, JavaScript, and Python, with LLM feedback on time and space complexity.",
+      "Built a code analyzer that runs and checks solutions across 5 languages (C, C++, Java, JavaScript, and Python), with LLM feedback on time and space complexity.",
     ],
   },
   {
@@ -834,7 +859,7 @@ export default function Home() {
                 Selected Work
               </div>
               <h2 className="section-heading">
-                OUR <span className="muted-word">AI AGENT</span> PROJECTS.
+                MY <span className="muted-word">AI AGENT</span> PROJECTS.
               </h2>
             </div>
             <a
@@ -894,16 +919,36 @@ export default function Home() {
                 <div className="stack-preview">
                   <div className="stack-preview-grid" />
                   <div className="stack-preview-inner">
-                    <span className="fp-badge">{project.tag}</span>
-                    <div>
-                      <div className="preview-big">{project.previewLine}</div>
-                      <div className="preview-cap" style={{ marginTop: 14 }}>
-                        <span>
-                          <span className="preview-dot" />
-                          {project.title}
-                        </span>
-                        <span>{project.shortRole}</span>
-                      </div>
+                    <div className="arch-top-row">
+                      <span className="fp-badge">{project.tag}</span>
+                      <span className="arch-label">Architecture</span>
+                    </div>
+
+                    <div className="arch-flow" aria-label={`${project.title} architecture flow`}>
+                      {project.arch.map((node, idx) => (
+                        <div key={node.label} className="arch-step">
+                          <div
+                            className={`arch-node ${
+                              node.highlight ? "is-accent" : ""
+                            }`}
+                          >
+                            {node.label}
+                          </div>
+                          {idx < project.arch.length - 1 && (
+                            <span className="arch-arrow" aria-hidden="true">
+                              ↓
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="preview-cap">
+                      <span>
+                        <span className="preview-dot" />
+                        {project.title}
+                      </span>
+                      <span>{project.shortRole}</span>
                     </div>
                   </div>
                 </div>
