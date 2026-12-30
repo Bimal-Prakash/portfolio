@@ -45,7 +45,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -1911,61 +1911,348 @@ a.curtain-info-val:hover {
 @media (max-width: 860px) {
   .site-nav {
     grid-template-columns: 1fr auto;
+    padding: 16px 20px;
+  }
+
+  .site-nav.scrolled {
+    padding: 12px 20px;
   }
 
   .nav-links {
     display: none;
   }
 
+  .hero {
+    min-height: 100svh;
+    max-height: none;
+  }
+
+  .hero-content {
+    min-height: 100svh;
+    max-height: none;
+    padding: 84px 20px 24px;
+    justify-content: space-between;
+  }
+
+  .hero-grid-lines .grid-v:nth-child(2),
+  .hero-grid-lines .grid-v:nth-child(3),
+  .hero-grid-lines .crosshair:nth-of-type(2),
+  .hero-grid-lines .crosshair:nth-of-type(3) {
+    display: none;
+  }
+
   .hero-mid-row {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 28px;
+    margin-top: 6px;
+    gap: 12px;
+  }
+
+  .hero-tagline {
+    margin-top: 0;
+    max-width: 280px;
+    font-size: 11px;
+    line-height: 1.5;
   }
 
   .floating-project-card {
     display: none;
   }
 
+  /* Sit ghosted wordmark directly behind top of head — zero overlap with tagline */
+  .hero-ghost-word {
+    top: 23%;
+    font-size: 27vw;
+  }
+
+  /* Raise portrait so face & shades dominate the clean center of the hero */
+  .hero-portrait-outer {
+    align-items: flex-end;
+    padding-bottom: 138px;
+  }
+
   .hero-portrait-stage {
-    width: 92vw;
-    height: 62vh;
-    max-width: 480px;
+    width: 100vw;
+    max-width: 440px;
+    height: 62svh;
+    max-height: 540px;
+  }
+
+  .hero-portrait-outer::after {
+    bottom: 10%;
+    height: 44%;
+  }
+
+  .hero-bottom-fade {
+    height: 44%;
+    background: linear-gradient(
+      to top,
+      rgba(130, 36, 6, 0.94) 0%,
+      rgba(155, 46, 8, 0.72) 48%,
+      rgba(180, 56, 10, 0.16) 80%,
+      transparent 100%
+    );
   }
 
   .hero-bottom-row {
     flex-direction: column;
-    align-items: flex-start;
-    padding-top: 180px;
+    align-items: stretch;
+    gap: 14px;
+    padding-top: 0;
+    margin-top: auto;
+  }
+
+  .hero-year {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .hero-name {
+    font-size: clamp(3.4rem, 16.5vw, 5.4rem);
+    line-height: 0.88;
   }
 
   .talk-card {
     width: 100%;
-    max-width: 320px;
+    max-width: 100%;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .talk-thumb {
+    width: 62px;
+    height: 68px;
+  }
+
+  .talk-name {
+    font-size: 15px;
+  }
+
+  .talk-role {
+    font-size: 11.5px;
+  }
+
+  .talk-arrow {
+    width: 34px;
+    height: 34px;
   }
 
   .stats-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+    padding-top: 24px;
+  }
+
+  .curtain-overlay {
+    padding: 18px 20px 28px;
+  }
+
+  .curtain-body {
+    padding: 24px 0;
+    gap: 28px;
+  }
+
+  .curtain-link {
+    font-size: clamp(1.9rem, 9vw, 3rem);
+    gap: 12px;
   }
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .impact-section,
+  .stack-section,
+  .process-section,
+  .exp-section,
+  .skills-section,
+  .edu-faq-section {
+    padding: 68px 0;
+  }
+
+  .stack-header {
+    margin-bottom: 36px;
+    gap: 18px;
+  }
+
+  .section-heading {
+    font-size: clamp(1.85rem, 8.6vw, 2.7rem);
+  }
+
+  .impact-grid {
+    gap: 20px;
+  }
+
+  .impact-copy {
+    font-size: 15px;
+    margin-top: 18px;
+  }
+
+  .ai-stamp {
+    width: 104px;
+    height: 104px;
+    margin-top: 10px;
+  }
+
+  .ai-stamp-ring {
+    width: 104px;
+    height: 104px;
+  }
+
+  .ai-stamp-core {
+    width: 48px;
+    height: 48px;
+  }
+
+  .stack-list {
+    gap: 20px;
+  }
+
+  .stack-card {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .stack-title {
+    font-size: 1.45rem;
+  }
+
+  .stack-bullets li,
+  .exp-bullets li {
+    font-size: 13.5px;
+  }
+
+  .stack-preview {
+    padding: 18px;
+    aspect-ratio: 16 / 10;
+  }
+
   .process-grid,
   .skills-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 32px;
   }
 
-  .cta-banner {
-    padding: 28px 20px;
+  .process-card {
+    min-height: auto;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .exp-grid {
+    margin-top: 32px;
+  }
+
+  .exp-card {
+    padding: 24px 20px;
+    gap: 12px;
+  }
+
+  .edu-faq-grid {
+    gap: 44px;
   }
 
   .edu-row {
     flex-direction: column;
     gap: 6px;
+    padding: 16px 0;
   }
 
   .edu-right {
     text-align: left;
+  }
+
+  .faq-trigger {
+    font-size: 14.5px;
+    padding: 16px 0;
+  }
+
+  .cta-wrap {
+    padding: 12px 0 64px;
+  }
+
+  .cta-banner {
+    padding: 24px 18px;
+    border-radius: 10px;
+    gap: 28px;
+  }
+
+  .form-card {
+    padding: 22px 18px;
+  }
+
+  .cta-copy h2 {
+    font-size: clamp(2.1rem, 11vw, 3rem);
+    margin-bottom: 14px;
+  }
+
+  .cta-copy p {
+    font-size: 14.5px;
+    margin-bottom: 20px;
+  }
+
+  .cta-quick {
+    flex-direction: column;
+  }
+
+  .cta-quick .orange-arrow-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .site-footer {
+    padding-top: 52px;
+  }
+
+  .footer-top {
+    padding-bottom: 36px;
+    gap: 28px;
+  }
+
+  .footer-wordmark {
+    font-size: 22vw;
+    padding-bottom: 18px;
+  }
+
+  .footer-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .brand-strip {
+    padding: 22px 0;
+  }
+
+  .marquee-track {
+    gap: 36px;
+  }
+
+  .marquee-item {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .talk-card {
+    max-width: 100%;
+    padding: 11px;
+    gap: 12px;
+  }
+
+  .talk-thumb {
+    width: 68px;
+    height: 76px;
+  }
+
+  .talk-arrow {
+    width: 34px;
+    height: 34px;
   }
 }
 

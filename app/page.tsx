@@ -602,8 +602,9 @@ export default function Home() {
                 alt="Bimal P.B portrait"
                 width={760}
                 height={872}
-                sizes="(max-width: 860px) 92vw, 720px"
+                sizes="(max-width: 860px) 420px, 720px"
                 priority
+                fetchPriority="high"
                 className="hero-portrait-img"
               />
             </div>
