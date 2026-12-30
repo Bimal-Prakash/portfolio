@@ -219,11 +219,6 @@ const SKILL_COLUMNS = [
   },
   {
     idx: "02",
-    title: "Languages",
-    items: ["JavaScript", "TypeScript", "Python", "Kotlin", "SQL", "OOP"],
-  },
-  {
-    idx: "03",
     title: "Web & Backend",
     items: [
       "React",
@@ -237,28 +232,37 @@ const SKILL_COLUMNS = [
     ],
   },
   {
-    idx: "04",
-    title: "Tools",
-    items: ["Git", "GitHub Actions (CI)", "Test Automation & Evals"],
+    idx: "03",
+    title: "Languages & Tools",
+    items: [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "Kotlin",
+      "SQL & OOP",
+      "Git",
+      "GitHub Actions (CI)",
+      "Test Automation & Evals",
+    ],
   },
 ];
 
 const EDUCATION = [
   {
-    degree: "B.E (Artificial Intelligence & Data Science)",
+    degree: "B.E. (Artificial Intelligence & Data Science)",
     school: "Srinivas Institute of Technology",
     year: "2022 — 2026",
     city: "Mangaluru",
   },
   {
     degree: "12th (CBSE)",
-    school: "Kendriya Vidyalaya No.2",
+    school: "Kendriya Vidyalaya No. 2",
     year: "2021 — 2022",
     city: "Kasaragod",
   },
   {
     degree: "10th (CBSE)",
-    school: "Kendriya Vidyalaya No.2",
+    school: "Kendriya Vidyalaya No. 2",
     year: "2019 — 2020",
     city: "Kasaragod",
   },
@@ -280,8 +284,8 @@ const FAQS = [
     a: "Yes — I build privacy-first local agents with Ollama and ChromaDB as well as cloud workflows using Gemini, Groq, and LiveKit.",
   },
   {
-    q: "What languages do you speak?",
-    a: "English, Tamil, Malayalam, Hindi, and Kannada — useful for building multilingual AI tools and collaborating across teams.",
+    q: "Are you open to remote or relocating?",
+    a: "Yes — based in Mangaluru, India and open to remote, hybrid, or relocating for the right Applied AI or full-stack role.",
   },
 ];
 
@@ -1154,7 +1158,7 @@ export default function Home() {
                 Quick Answers
               </div>
               <h2 className="section-heading" style={{ marginBottom: 32 }}>
-                COMMON <span className="muted-word">QUESTIONS.</span>
+                FAQ<span className="muted-word">.</span>
               </h2>
               <div>
                 {FAQS.map((faq, idx) => {
