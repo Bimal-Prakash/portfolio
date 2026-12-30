@@ -1,374 +1,1300 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ExternalLink, Mail } from "lucide-react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
+import {
+  ArrowUpRight,
+  Asterisk,
+  Check,
+  Copy,
+  Mail,
+  Phone,
+  Plus,
+  X,
+} from "lucide-react";
 
-/* ═══════════════ BRAND ICONS ═══════════════ */
+/* ═══════════════ RESUME DATA ═══════════════ */
 
-const GithubIcon = ({ size = 20 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-  </svg>
-);
-
-const LinkedinIcon = ({ size = 20 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-  </svg>
-);
-
-/* ═══════════════ DATA ═══════════════ */
-
-const experienceData = [
-  {
-    company: "ShiktraTechnologies",
-    role: "AI Intern",
-    date: "01/2026 — Present",
-    points: [
-      "Built a DSA Analyzer supporting 5 programming languages for algorithm evaluation and performance analysis.",
-      "Implemented IDE-style features including code autocompletion, real-time assistance, and algorithm complexity analysis.",
-      "Developed an integrated job aggregation tool to automate the collection and filtering of technology job opportunities across multiple platforms."
-    ],
-  },
-  {
-    company: "MindMatrix",
-    role: "Android Developer Intern",
-    date: "02/2026 — 05/2026",
-    points: [
-      "Developed a collaborative Android task management app (SmartTODO) using Supabase (PostgreSQL) for real-time data sync and secure auth.",
-      "Implemented deep link based task sharing, real-time updates and automated reminder scheduling.",
-      "Gained practical experience in Android app development, cloud services integration and scalable mobile application workflows."
-    ],
-  },
-];
-
-const projectsData = [
-  {
-    title: "Nyrosphere",
-    subtitle: "Real-time Multi-Modal AI Robot",
-    stack: "Python, FastAPI, WebSockets",
-    summary: "A physical robotics project powered by a local backend. Streaming live audio over Websockets, with offline Speech-To-Text (VOSK) and interruptible Text-To-Speech (Piper) for natural conversation. LLM intent routing separates physical commands from conversational answers.",
-    href: "https://github.com/Bimal-Prakash/nyrosphere_main",
-    year: "2026"
-  },
-  {
-    title: "Huda Al-Manasik",
-    subtitle: "React Native Pilgrimage Companion",
-    stack: "React Native, TypeScript, Gemini AI",
-    summary: "Developed a cross-platform application for Hajj and Umrah pilgrims. Features include offline multilingual translation via AI, camera-based text translation, emergency SOS, and mesh-based offline group communication.",
-    href: "",
-    year: "2026"
-  },
-  {
-    title: "Jarvis Agentic AI",
-    subtitle: "Local LLM Assistant",
-    stack: "Python, FastAPI, Agentic RAG",
-    summary: "Built a Windows-native agentic AI assistant with a client-server architecture using FastAPI and local LLMs for privacy-focused intelligent automation. Features semantic routing and Agentic RAG with vector embeddings.",
-    href: "https://github.com/Bimal-Prakash/assistant",
-    year: "2025"
-  },
-  {
-    title: "SmartTODO",
-    subtitle: "Collaborative Task Manager",
-    stack: "Kotlin, Supabase, Android XML, Coroutines",
-    summary: "Built a collaborative cloud task manager using Supabase (PostgreSQL) for real-time syncing and secure auth. Engineered a deep-link invite system for instant cross-device task sharing. Designed a custom neo-brutalist UI and implemented multi-user tracking and daily reminders, enabling seamless real-time team collaboration.",
-    href: "https://smarttodo-self.vercel.app/",
-    year: "2025"
-  }
-];
-
-const skillsData = {
-  architectures: ["Agentic AI", "Microservices", "Event-Driven", "Client-Server"],
-  languages: ["Python", "TypeScript", "Kotlin", "Java"],
-  frameworks: ["React", "Next.js", "FastAPI", "Android Jetpack"],
-  infrastructure: ["Supabase", "Firebase", "PostgreSQL", "WebSockets", "Local LLMs"]
+const CONTACT = {
+  email: "bimalpb123@gmail.com",
+  phone: "+91 8848850327",
+  phoneHref: "tel:+918848850327",
+  gmailHref:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=bimalpb123@gmail.com",
+  linkedin: "https://www.linkedin.com/in/bimalpb/",
+  github: "https://github.com/Bimal-Prakash",
+  location: "Mangaluru, India",
 };
 
-const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=bimalpb123@gmail.com";
-const linkedinUrl = "https://www.linkedin.com/in/bimalpb/";
-const githubUrl = "https://github.com/Bimal-Prakash";
+const STACK_MARQUEE = [
+  "LangGraph",
+  "Gemini API",
+  "Groq",
+  "Ollama",
+  "FastAPI",
+  "Next.js",
+  "TypeScript",
+  "Python",
+  "PostgreSQL",
+  "ChromaDB",
+  "Supabase",
+  "LiveKit",
+  "React Native",
+];
 
+interface Project {
+  num: string;
+  title: string;
+  tag: string;
+  shortRole: string;
+  previewLine: string;
+  note?: string;
+  statusLabel?: string;
+  stack: string[];
+  bullets: string[];
+  href?: string;
+}
 
-/* ═══════════════ COMPONENTS ═══════════════ */
+const PROJECTS: Project[] = [
+  {
+    num: "001",
+    title: "RagObot",
+    tag: "RAG & Eval",
+    shortRole: "/AI Agent",
+    previewLine: "Dual-LLM grounded document Q&A with failure testing",
+    stack: ["Python", "LangGraph", "FastAPI", "ChromaDB", "React"],
+    bullets: [
+      "Built a document Q&A system that asks two LLMs in parallel, checks their answers against the uploaded files, and declines to answer when evidence is missing.",
+      "Wrote test cases for made-up facts, prompt injection, conflicting sources, empty search results, and model failures.",
+    ],
+    href: "https://github.com/Bimal-Prakash/RagObot",
+  },
+  {
+    num: "002",
+    title: "Jarvis",
+    tag: "Local Voice Agent",
+    shortRole: "/Desktop AI",
+    previewLine: "Privacy-first Windows assistant powered by Ollama",
+    stack: ["Python", "FastAPI", "Ollama", "ChromaDB", "SQLite"],
+    bullets: [
+      "Built a voice-controlled Windows agent running on a local LLM with registered tools to control apps, search files, change system settings, and recall past context.",
+      "Added confirmation gates before sensitive actions and redaction of passwords, card numbers, and phone numbers from logs and saved memory.",
+    ],
+    href: "https://github.com/Bimal-Prakash/assistant",
+  },
+  {
+    num: "003",
+    title: "AI Video Interviewer",
+    tag: "Voice AI",
+    shortRole: "/Interview Bot",
+    previewLine: "Resilient real-time voice interviews with safety evals",
+    note: "Built with a teammate · Private repository",
+    statusLabel: "Private Repo",
+    stack: ["TypeScript", "Next.js", "PostgreSQL", "LiveKit"],
+    bullets: [
+      "Improved a voice agent that interviews candidates: prevented transcript loss when requests fail, and matched late or follow-up answers to the right question.",
+      "Wrote tests ensuring the LLM quotes only what the candidate said, cannot change score weights, and ignores hidden instructions in answers.",
+    ],
+  },
+  {
+    num: "004",
+    title: "Huda Al-Manasik",
+    tag: "Mobile AI",
+    shortRole: "/React Native",
+    previewLine: "AI chatbot, offline translation & camera OCR",
+    note: "Freelance project · Cannot be shared publicly",
+    statusLabel: "Freelance · Private",
+    stack: ["React Native", "TypeScript", "ML Kit", "Gemini"],
+    bullets: [
+      "Built a mobile app for Hajj and Umrah pilgrims with an AI chatbot, offline translation between languages, and camera text translation.",
+    ],
+  },
+];
 
-const RetroNavbar = () => (
-  <nav className="navbar">
-    <div className="nav-brand font-pixel" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-      <a href={githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub Profile" style={{ display: 'flex', alignItems: 'center', color: 'inherit', transition: 'opacity 0.2s' }} onMouseOver={(e) => e.currentTarget.style.opacity = '0.7'} onMouseOut={(e) => e.currentTarget.style.opacity = '1'}>
-        <GithubIcon size={25} />
-      </a>
-      <span>BIMAL P B</span>
-    </div>
-    <div className="nav-links">
-      <a href="#about" className="nav-link font-pixel">ABOUT</a>
-      <a href="#projects" className="nav-link font-pixel">PROJECTS</a>
-      <a href="#experience" className="nav-link font-pixel">EXPERIENCE</a>
-    </div>
-  </nav>
-);
+const PROCESS_STEPS = [
+  {
+    idx: "01",
+    title: "Scope & Guardrails",
+    desc: "Map out tool contracts, grounding rules, and real-world failure modes before writing the first prompt.",
+  },
+  {
+    idx: "02",
+    title: "Build the Agent",
+    desc: "Wire LangGraph workflows, local Ollama or Gemini/Groq APIs, vector memory, and real-time voice pipelines.",
+  },
+  {
+    idx: "03",
+    title: "Test & Red-Team",
+    desc: "Run automated checks for hallucinations, prompt injection, conflicting sources, and missing evidence.",
+  },
+  {
+    idx: "04",
+    title: "Ship Full-Stack",
+    desc: "Integrate cleanly into Next.js, React, FastAPI, or React Native backends with CI and automated tests.",
+  },
+];
 
-const APIInsert = () => {
-  const [activeEndpoint, setActiveEndpoint] = useState<'profile' | 'skills' | 'experience'>('profile');
-  const [displayedText, setDisplayedText] = useState("");
+const EXPERIENCE = [
+  {
+    company: "Shiktra Technologies",
+    role: "Full Stack Developer",
+    date: "08/2026 — Present",
+    location: "Mangaluru",
+    points: [
+      "Build features for a campus placement system in TypeScript and Next.js, working in a shared codebase.",
+      "Built an email template editor with placeholders, scheduled sending, and message history for recruiters, plus offer workflows and three hiring reports with automated tests.",
+      "Built initial versions of Python tools collecting tech jobs and coding questions, plus a course finder storing results from several learning sites in PostgreSQL.",
+    ],
+  },
+  {
+    company: "Shiktra Technologies",
+    role: "AI Intern",
+    date: "01/2026 — 08/2026",
+    location: "Mangaluru",
+    points: [
+      "Built a code analyzer that runs and checks solutions in C, C++, Java, JavaScript, and Python, with LLM feedback on time and space complexity.",
+    ],
+  },
+  {
+    company: "MindMatrix.io",
+    role: "Android Developer Intern",
+    date: "02/2026 — 05/2026",
+    location: "Bengaluru",
+    points: [
+      "Built SmartTODO, a shared task app in Kotlin with Supabase, real-time sync, invite links, and daily reminders.",
+    ],
+    link: { label: "View SmartTODO", href: "https://smarttodo-self.vercel.app/" },
+  },
+];
+
+const SKILL_COLUMNS = [
+  {
+    idx: "01",
+    title: "AI Agents",
+    items: [
+      "LangGraph",
+      "LLM APIs (Gemini, Groq)",
+      "Ollama",
+      "Tool Calling",
+      "RAG",
+      "Vector Databases",
+      "Speech (STT / TTS)",
+      "Agent Testing",
+    ],
+  },
+  {
+    idx: "02",
+    title: "Languages",
+    items: ["JavaScript", "TypeScript", "Python", "Kotlin", "SQL", "OOP"],
+  },
+  {
+    idx: "03",
+    title: "Web & Backend",
+    items: [
+      "React",
+      "Next.js",
+      "React Native",
+      "FastAPI",
+      "Flask",
+      "REST APIs",
+      "PostgreSQL",
+      "Supabase",
+    ],
+  },
+  {
+    idx: "04",
+    title: "Tools",
+    items: ["Git", "GitHub Actions (CI)", "Automated Testing"],
+  },
+];
+
+const EDUCATION = [
+  {
+    degree: "B.E (Artificial Intelligence & Data Science)",
+    school: "Srinivas Institute of Technology",
+    year: "2022 — 2026",
+    city: "Mangaluru",
+  },
+  {
+    degree: "12th (CBSE)",
+    school: "Kendriya Vidyalaya No.2",
+    year: "2021 — 2022",
+    city: "Kasaragod",
+  },
+  {
+    degree: "10th (CBSE)",
+    school: "Kendriya Vidyalaya No.2",
+    year: "2019 — 2020",
+    city: "Kasaragod",
+  },
+];
+
+const LANGUAGES = ["English", "Tamil", "Malayalam", "Hindi", "Kannada"];
+
+const FAQS = [
+  {
+    q: "What kind of roles are you looking for?",
+    a: "Applied AI Developer, LLM / AI Agent Engineer, and Full-Stack roles working with Python, TypeScript, Next.js, FastAPI, RAG, and voice agents.",
+  },
+  {
+    q: "How do you test LLM agents for reliability?",
+    a: "I write dedicated eval cases covering hallucinations, prompt injection, conflicting documents, empty retrieval results, transcript recovery, and sensitive-data redaction.",
+  },
+  {
+    q: "Do you work with both local and cloud LLMs?",
+    a: "Yes — I build privacy-first local agents with Ollama and ChromaDB as well as cloud workflows using Gemini, Groq, and LiveKit.",
+  },
+  {
+    q: "What languages do you speak?",
+    a: "English, Tamil, Malayalam, Hindi, and Kannada — useful for building multilingual AI tools and collaborating across teams.",
+  },
+];
+
+const PROMPT_CHIPS = [
+  {
+    id: "build",
+    label: "Build?",
+    answer:
+      "LLM agents, grounded RAG Q&A, local voice assistants & failure evals.",
+  },
+  {
+    id: "stack",
+    label: "Stack?",
+    answer:
+      "Python, TypeScript, LangGraph, FastAPI, Next.js, Ollama & PostgreSQL.",
+  },
+  {
+    id: "work",
+    label: "Work?",
+    answer:
+      "Full Stack Dev @ Shiktra Technologies\nex-Android Intern @ MindMatrix.",
+  },
+  {
+    id: "hire",
+    label: "Hire?",
+    answer: "Open to Applied AI & full-stack roles — bimalpb123@gmail.com",
+  },
+] as const;
+
+/* ═══════════════ ANIMATION PRESETS ═══════════════ */
+
+const reveal = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.16 },
+  transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] as const },
+};
+
+/* ═══════════════ COMPONENT ═══════════════ */
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeChip, setActiveChip] = useState<string>("build");
+  const [typedAnswer, setTypedAnswer] = useState<string>(PROMPT_CHIPS[0].answer);
   const [isTyping, setIsTyping] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [responseObj, setResponseObj] = useState<any>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [formError, setFormError] = useState("");
 
-  const endpoints = {
-    profile: { method: 'GET', path: '/api/v1/profile' },
-    skills: { method: 'GET', path: '/api/v1/skills' },
-    experience: { method: 'GET', path: '/api/v1/experience' }
-  };
+  const heroRef = useRef<HTMLElement | null>(null);
+  const typeTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const ghostY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
-  const handleSend = (key: 'profile' | 'skills' | 'experience') => {
-    if (loading || isTyping) return;
-    setActiveEndpoint(key);
-    setLoading(true);
-    setDisplayedText("");
-    setResponseObj(null);
+  useEffect(() => {
+    return () => {
+      if (typeTimerRef.current) clearInterval(typeTimerRef.current);
+    };
+  }, []);
 
-    setTimeout(() => {
-      let dataToStream;
-      if (key === 'profile') {
-        dataToStream = { name: "Bimal P.B", role: "Applied AI & Full-Stack Developer", base: "India" };
-      } else if (key === 'skills') {
-        dataToStream = skillsData;
-      } else if (key === 'experience') {
-        dataToStream = experienceData.map(e => ({ company: e.company, class: e.role }));
+  const handleChipClick = (id: string) => {
+    const chip = PROMPT_CHIPS.find((c) => c.id === id);
+    if (!chip) return;
+    if (typeTimerRef.current) clearInterval(typeTimerRef.current);
+    setActiveChip(id);
+    setTypedAnswer("");
+    setIsTyping(true);
+    let idx = 0;
+    typeTimerRef.current = setInterval(() => {
+      idx += 2;
+      if (idx >= chip.answer.length) {
+        setTypedAnswer(chip.answer);
+        setIsTyping(false);
+        if (typeTimerRef.current) clearInterval(typeTimerRef.current);
+      } else {
+        setTypedAnswer(chip.answer.slice(0, idx));
       }
-
-      setResponseObj({ status: 200, data: dataToStream });
-      setLoading(false);
-      setIsTyping(true);
-    }, 400);
+    }, 18);
   };
 
   useEffect(() => {
-    if (!isTyping || !responseObj) return;
-    const jsonStr = JSON.stringify(responseObj, null, 2);
-    let i = 0;
-    const interval = setInterval(() => {
-      setDisplayedText(jsonStr.substring(0, i));
-      i += 3;
-      if (i > jsonStr.length) {
-        setDisplayedText(jsonStr);
-        setIsTyping(false);
-        clearInterval(interval);
-      }
-    }, 20);
-    return () => clearInterval(interval);
-  }, [isTyping, responseObj]);
+    const onScroll = () => setScrolled(window.scrollY > 56);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const formatJSON = (text: string) => {
-    if (!text) return null;
-    return text.split('\n').map((line, i) => {
-      const keyMatch = line.match(/"([^"]+)":/);
-      if (keyMatch) {
-        const parts = line.split(keyMatch[0]);
-        const rest = parts[1];
-        let valSpan: React.ReactNode = rest;
-        if (rest.includes('"')) valSpan = <span className="json-str">{rest}</span>;
-        return <div key={i}>{parts[0]}<span className="json-key">"{keyMatch[1]}"</span>:{valSpan}</div>;
-      }
-      return <div key={i}>{line}</div>;
-    });
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${CONTACT.email}`;
+    }
   };
 
-  return (
-    <div className="api-insert">
-      <div className="api-insert-header dialog-box">
-        <h2 className="font-pixel" style={{ color: 'var(--text-primary)', fontSize: '1.2rem', margin: 0 }}>DATABASE CONSOLE</h2>
-        <p className="font-vt" style={{ color: 'var(--text-secondary)', backgroundColor: 'transparent' }}>SELECT ENTRY:</p>
+  const handleFormSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {(Object.keys(endpoints) as Array<keyof typeof endpoints>).map((key) => (
-            <button
-              key={key}
-              className={`term-btn ${activeEndpoint === key ? 'active' : ''}`}
-              onClick={() => handleSend(key)}
+    if (!accessKey) {
+      setFormStatus("error");
+      setFormError(
+        "Email service is not configured yet. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to .env.local or use the copy email button."
+      );
+      return;
+    }
+
+    setFormStatus("sending");
+    setFormError("");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio Inquiry from ${formState.name}`,
+          from_name: formState.name,
+          email: formState.email,
+          message: formState.message,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setFormStatus("sent");
+        setFormState({ name: "", email: "", message: "" });
+        setTimeout(() => setFormStatus("idle"), 5000);
+      } else {
+        setFormStatus("error");
+        setFormError(data.message || "Could not send message. Please try again.");
+      }
+    } catch {
+      setFormStatus("error");
+      setFormError("Network error. Please try again or copy my email on the right.");
+    }
+  };
+
+  const menuItems = [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Work", href: "#work" },
+    { label: "Process", href: "#process" },
+    { label: "Experience", href: "#experience" },
+    { label: "Contact", href: "#contact" },
+  ];
+
+  return (
+    <div id="home">
+      {/* ═══ STICKY GLOBAL NAV ═══ */}
+      <header className={`site-nav ${scrolled ? "scrolled" : ""}`}>
+        <a href="#home" className="nav-brand">
+          Bimal<sup>®</sup>
+        </a>
+
+        <nav className="nav-links" aria-label="Main navigation">
+          <a href="#home" className="nav-link">
+            Home
+          </a>
+          <a href="#about" className="nav-link">
+            About
+          </a>
+          <a href="#work" className="nav-link">
+            Work<span className="nav-link-count">(04)</span>
+          </a>
+          <a href="#experience" className="nav-link">
+            Experience<span className="nav-link-count">(03)</span>
+          </a>
+          <a href="#contact" className="nav-link">
+            Contact
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          className="menu-btn"
+          aria-label="Open menu"
+          onClick={() => setMenuOpen(true)}
+        >
+          <span />
+          <span />
+        </button>
+      </header>
+
+      {/* ═══ FULL-SCREEN DARK CURTAIN MENU ═══ */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="curtain-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full screen navigation"
+            initial={{ y: "-100%", opacity: 0.9 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: "-100%", opacity: 0.9 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="curtain-top">
+              <span className="nav-brand">
+                Bimal<sup>®</sup>
+              </span>
+              <button
+                type="button"
+                className="curtain-close"
+                aria-label="Close menu"
+                onClick={() => setMenuOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="curtain-body">
+              <nav className="curtain-links">
+                {menuItems.map((item, idx) => (
+                  <motion.a
+                    key={item.href}
+                    href={item.href}
+                    className="curtain-link"
+                    onClick={() => setMenuOpen(false)}
+                    initial={{ opacity: 0, x: -24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.38,
+                      delay: 0.1 + idx * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <span className="curtain-link-plus">
+                      <Plus size={28} strokeWidth={2.2} />
+                    </span>
+                    {item.label}
+                  </motion.a>
+                ))}
+              </nav>
+
+              <motion.div
+                className="curtain-info"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.28 }}
+              >
+                <div>
+                  <div className="curtain-info-label">Email</div>
+                  <a href={`mailto:${CONTACT.email}`} className="curtain-info-val">
+                    {CONTACT.email}
+                  </a>
+                </div>
+                <div>
+                  <div className="curtain-info-label">Phone</div>
+                  <a href={CONTACT.phoneHref} className="curtain-info-val">
+                    {CONTACT.phone}
+                  </a>
+                </div>
+                <div>
+                  <div className="curtain-info-label">Base</div>
+                  <span className="curtain-info-val">{CONTACT.location}</span>
+                </div>
+                <div>
+                  <div className="curtain-info-label">Socials</div>
+                  <div className="curtain-socials">
+                    <a
+                      href={CONTACT.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="curtain-social-btn"
+                    >
+                      GitHub <ArrowUpRight size={13} />
+                    </a>
+                    <a
+                      href={CONTACT.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="curtain-social-btn"
+                    >
+                      LinkedIn <ArrowUpRight size={13} />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="curtain-foot">
+              <span>© {new Date().getFullYear()} Bimal P.B — Applied AI Developer</span>
+              <span>Available for AI Agent &amp; Full-Stack roles</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ═══ MAIN CONTENT ═══ */}
+      <main>
+      {/* ═══ HERO (ORANGE EDITORIAL) ═══ */}
+      <section className="hero" ref={heroRef}>
+        <div className="hero-grid-lines" aria-hidden="true">
+          <div className="grid-v" style={{ left: "4%" }} />
+          <div className="grid-v" style={{ left: "34.5%" }} />
+          <div className="grid-v" style={{ left: "65.5%" }} />
+          <div className="grid-v" style={{ left: "96%" }} />
+          <div className="grid-h" style={{ top: "76px" }} />
+          <div className="grid-h" style={{ top: "39.5%" }} />
+          <div className="grid-h" style={{ top: "67%" }} />
+          <span className="crosshair" style={{ left: "4%", top: "76px" }} />
+          <span className="crosshair" style={{ left: "34.5%", top: "76px" }} />
+          <span className="crosshair" style={{ left: "65.5%", top: "76px" }} />
+          <span className="crosshair" style={{ left: "96%", top: "76px" }} />
+          <span className="crosshair" style={{ left: "4%", top: "39.5%" }} />
+          <span className="crosshair" style={{ left: "96%", top: "39.5%" }} />
+          <span className="crosshair" style={{ left: "4%", top: "67%" }} />
+          <span className="crosshair" style={{ left: "96%", top: "67%" }} />
+        </div>
+
+        <motion.div
+          className="hero-ghost-word"
+          aria-hidden="true"
+          style={{ y: ghostY }}
+        >
+          BIMAL
+        </motion.div>
+
+        <div className="hero-portrait-outer">
+          <motion.div
+            className="hero-portrait-stage"
+            style={{ y: portraitY }}
+          >
+            <div className="hero-portrait-inner">
+              <Image
+                src="/bimal-hero-shades.png"
+                alt="Bimal P.B portrait"
+                width={760}
+                height={872}
+                sizes="(max-width: 860px) 92vw, 720px"
+                priority
+                className="hero-portrait-img"
+              />
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="hero-bottom-fade" aria-hidden="true" />
+
+        <div className="hero-content">
+          <div className="hero-mid-row">
+            <motion.p
+              className="hero-tagline"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
             >
-              &gt; {key.toUpperCase()}
-            </button>
+              I build LLM agents and AI systems that are reliable, tested and
+              impactful.
+            </motion.p>
+
+            {/* Interactive Mini AI Prompt Terminal */}
+            <motion.div
+              className="floating-project-card mini-terminal-card"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.14 }}
+              aria-label="Interactive AI prompt preview"
+            >
+              <div className="mt-screen">
+                <div className="mt-bar">
+                  <span className="mt-status">
+                    <span className="mt-dot" />
+                    bimal.ai
+                  </span>
+                  <span className="mt-state">
+                    {isTyping ? "TYPING" : "READY"}
+                  </span>
+                </div>
+
+                <div className="mt-output">
+                  {typedAnswer.split("\n").map((line, i, arr) => (
+                    <div key={i} className="mt-line">
+                      <span className="mt-prompt-symbol">&gt;</span>
+                      <span>
+                        {line}
+                        {i === arr.length - 1 && (
+                          <span className="mt-cursor" aria-hidden="true" />
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-chips">
+                  {PROMPT_CHIPS.map((chip) => (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      className={`mt-chip ${
+                        activeChip === chip.id ? "active" : ""
+                      }`}
+                      onClick={() => handleChipClick(chip.id)}
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="fp-meta">
+                <span className="fp-meta-left">
+                  <Asterisk size={12} strokeWidth={2.5} />
+                  Ask Bimal
+                </span>
+                <span className="fp-meta-right">/AI Agent</span>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="hero-bottom-row">
+            <div>
+              <span className="hero-year">©2026</span>
+              <h1 className="hero-name">BIMAL</h1>
+            </div>
+
+            <motion.a
+              href="#contact"
+              className="talk-card"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.16 }}
+            >
+              <div className="talk-thumb">
+                <Image
+                  src="/bimal-hero-shades.png"
+                  alt="Bimal thumbnail"
+                  width={92}
+                  height={102}
+                  sizes="92px"
+                />
+              </div>
+              <div className="talk-body">
+                <div className="talk-top">
+                  <span>Let&apos;s Talk</span>
+                  <Asterisk size={16} strokeWidth={2} />
+                </div>
+                <div className="talk-bottom">
+                  <div>
+                    <div className="talk-name">Bimal P.B</div>
+                    <div className="talk-role">Applied AI Developer</div>
+                  </div>
+                  <span className="talk-arrow" aria-hidden="true">
+                    <ArrowUpRight size={18} strokeWidth={2.4} />
+                  </span>
+                </div>
+              </div>
+            </motion.a>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ TECH MARQUEE STRIP ═══ */}
+      <div className="brand-strip" aria-label="Core stack">
+        <div className="brand-strip-label">Core AI &amp; Engineering Stack</div>
+        <div className="marquee-track">
+          {[...STACK_MARQUEE, ...STACK_MARQUEE].map((item, i) => (
+            <span key={`${item}-${i}`} className="marquee-item">
+              <Asterisk size={13} />
+              {item}
+            </span>
           ))}
         </div>
       </div>
 
-      <div className="terminal-ui screen-box">
-        <div className="term-bar font-pixel">
-          <span>{endpoints[activeEndpoint].path}</span>
-          <span>{loading ? 'WAIT...' : 'READY'}</span>
-        </div>
-        <div className="term-content font-vt">
-          {!responseObj && !loading && <div>WAITING FOR INPUT...</div>}
-          {loading && <div>SEARCHING DATABASE...</div>}
-          {(isTyping || responseObj) && <div>{formatJSON(displayedText)}_</div>}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-
-/* ═══════════════ MAIN PAGE ═══════════════ */
-
-export default function Home() {
-  return (
-    <>
-      <RetroNavbar />
-
-      <main className="container">
-
-        {/* HERO SECTION */}
-        <section className="hero" id="about">
-          <div className="trainer-card dialog-box">
-            <div className="trainer-header">
-              <h1 className="hero-title font-pixel">NAME: BIMAL P B</h1>
-              <div className="trainer-id font-vt">Kerala,India</div>
+      {/* ═══ IMPACT / ABOUT ═══ */}
+      <section id="about" className="impact-section">
+        <div className="container">
+          <div className="impact-grid">
+            <div>
+              <div className="micro-label">
+                <span className="micro-star">
+                  <Asterisk size={14} strokeWidth={2.8} />
+                </span>
+                About Me
+              </div>
+              <div className="ai-stamp" aria-hidden="true">
+                <svg
+                  className="ai-stamp-ring"
+                  viewBox="0 0 140 140"
+                  width="124"
+                  height="124"
+                >
+                  <defs>
+                    <path
+                      id="aiStampCircle"
+                      d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
+                    />
+                  </defs>
+                  <text
+                    fill="#0d0d0d"
+                    fontSize="10.2"
+                    fontWeight="700"
+                    letterSpacing="2.3"
+                  >
+                    <textPath href="#aiStampCircle">
+                      APPLIED AI • LLM AGENTS • TESTED •
+                    </textPath>
+                  </text>
+                </svg>
+                <div className="ai-stamp-core">
+                  <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
+                    <path
+                      d="M18 3L21.5 14.5L33 18L21.5 21.5L18 33L14.5 21.5L3 18L14.5 14.5L18 3Z"
+                      fill="#ffffff"
+                    />
+                  </svg>
+                </div>
+              </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', marginTop: '-12px' }}>
-              <div style={{
-                width: '240px',
-                height: '312px',
-                border: '6px solid var(--border-strong)',
-                borderRadius: '8px',
-                overflow: 'hidden',
-                position: 'relative',
-                backgroundColor: '#000'
-              }}>
-                <Image
-                  src="/Bimal.png"
-                  alt="Bimal P B"
-                  width={340}
-                  height={420}
-                  priority
-                  fetchPriority="high"
-                  quality={60}
-                  sizes="(max-width: 768px) 340px, 340px"
-                  style={{
-                    position: 'absolute',
-                    top: '-7%',
-                    left: '-14%',
-                    width: '135%',
-                    height: '135%',
-                    objectFit: 'cover'
-                  }}
-                />
+            <motion.div {...reveal}>
+              <h2 className="section-heading">
+                MY IMPACT{" "}
+                <span className="muted-word">THROUGH</span> APPLIED AI{" "}
+                <span className="muted-word">&amp; TESTING.</span>
+              </h2>
+              <p className="impact-copy">
+                AI and Data Science graduate who builds LLM agents and tests how
+                they handle wrong answers, prompt injection, and model failures.
+                About a year of work experience in TypeScript, JavaScript, and
+                Python at Shiktra Technologies and MindMatrix — building voice
+                agents and document Q&amp;A systems.
+              </p>
+
+              <div className="stats-strip">
+                <div>
+                  <div className="stat-value">04</div>
+                  <div className="stat-label">AI Agent Projects</div>
+                </div>
+                <div>
+                  <div className="stat-value">~1yr</div>
+                  <div className="stat-label">Work Experience</div>
+                </div>
+                <div>
+                  <div className="stat-value">05</div>
+                  <div className="stat-label">Languages Spoken</div>
+                </div>
+                <div>
+                  <div className="stat-value">2026</div>
+                  <div className="stat-label">B.E. AI &amp; DS</div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ STICKY STACKING PROJECTS ═══ */}
+      <section id="work" className="stack-section">
+        <div className="container">
+          <motion.div className="stack-header" {...reveal}>
+            <div>
+              <div className="micro-label">
+                <span className="micro-star">
+                  <Asterisk size={14} strokeWidth={2.8} />
+                </span>
+                Selected Work
+              </div>
+              <h2 className="section-heading">
+                OUR <span className="muted-word">AI AGENT</span> PROJECTS.
+              </h2>
+            </div>
+            <a
+              href={CONTACT.github}
+              target="_blank"
+              rel="noreferrer"
+              className="orange-arrow-btn"
+            >
+              All on GitHub <ArrowUpRight size={15} />
+            </a>
+          </motion.div>
+
+          <div className="stack-list">
+            {PROJECTS.map((project, index) => (
+              <article
+                key={project.num}
+                className="stack-card"
+                style={{ top: `${88 + index * 20}px`, zIndex: index + 1 }}
+              >
+                <div className="stack-num">{project.num}</div>
+
+                <div>
+                  <h3 className="stack-title">{project.title}</h3>
+                  {project.note && (
+                    <div className="stack-note">{project.note}</div>
+                  )}
+                  <ul className="stack-bullets">
+                    {project.bullets.map((b, i) => (
+                      <li key={i}>{b}</li>
+                    ))}
+                  </ul>
+                  <div className="pill-row">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="pill-tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="orange-arrow-btn"
+                    >
+                      View Project <ArrowUpRight size={14} />
+                    </a>
+                  ) : (
+                    project.statusLabel && (
+                      <span className="status-pill-muted">
+                        {project.statusLabel}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <div className="stack-preview">
+                  <div className="stack-preview-grid" />
+                  <div className="stack-preview-inner">
+                    <span className="fp-badge">{project.tag}</span>
+                    <div>
+                      <div className="preview-big">{project.previewLine}</div>
+                      <div className="preview-cap" style={{ marginTop: 14 }}>
+                        <span>
+                          <span className="preview-dot" />
+                          {project.title}
+                        </span>
+                        <span>{project.shortRole}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ PROCESS ROW (4 DARK CARDS) ═══ */}
+      <section id="process" className="process-section">
+        <div className="container">
+          <motion.div {...reveal}>
+            <div className="micro-label">
+              <span className="micro-star">
+                <Asterisk size={14} strokeWidth={2.8} />
+              </span>
+              How I Build
+            </div>
+            <h2 className="section-heading">
+              AGENT <span className="muted-word">ENGINEERING</span> PROCESS.
+            </h2>
+          </motion.div>
+
+          <div className="process-grid">
+            {PROCESS_STEPS.map((step, i) => (
+              <motion.div
+                key={step.idx}
+                className="process-card"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.42, delay: i * 0.06 }}
+              >
+                <span className="process-idx">{step.idx}</span>
+                <div>
+                  <h3 className="process-title">{step.title}</h3>
+                  <p className="process-desc">{step.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ EXPERIENCE (DARK BAND) ═══ */}
+      <section id="experience" className="exp-section">
+        <div className="container">
+          <motion.div {...reveal}>
+            <div className="micro-label">
+              <span className="micro-star">
+                <Asterisk size={14} strokeWidth={2.8} />
+              </span>
+              Career Journey
+            </div>
+            <h2 className="section-heading">
+              WORK <span className="muted-word">EXPERIENCE.</span>
+            </h2>
+          </motion.div>
+
+          <div className="exp-grid">
+            {EXPERIENCE.map((job, i) => (
+              <motion.article
+                key={`${job.company}-${job.role}`}
+                className="exp-card"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+              >
+                <div>
+                  <div className="exp-date">{job.date}</div>
+                  <div className="exp-loc">{job.location}</div>
+                </div>
+                <div>
+                  <h3 className="exp-role">{job.role}</h3>
+                  <div className="exp-company">{job.company}</div>
+                  <ul className="exp-bullets">
+                    {job.points.map((pt, idx) => (
+                      <li key={idx}>{pt}</li>
+                    ))}
+                  </ul>
+                  {job.link && (
+                    <div style={{ marginTop: 18 }}>
+                      <a
+                        href={job.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="orange-arrow-btn invert"
+                      >
+                        {job.link.label} <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SKILLS GRID ═══ */}
+      <section id="skills" className="skills-section">
+        <div className="container">
+          <motion.div {...reveal}>
+            <div className="micro-label">
+              <span className="micro-star">
+                <Asterisk size={14} strokeWidth={2.8} />
+              </span>
+              Capabilities
+            </div>
+            <h2 className="section-heading">
+              SKILLS &amp; <span className="muted-word">TOOLING.</span>
+            </h2>
+          </motion.div>
+
+          <div className="skills-grid">
+            {SKILL_COLUMNS.map((col, i) => (
+              <motion.div
+                key={col.title}
+                className="skill-col"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+              >
+                <div className="skill-idx">{col.idx}</div>
+                <h3>{col.title}</h3>
+                <ul className="skill-list">
+                  {col.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ EDUCATION & FAQ ACCORDION ═══ */}
+      <section id="education" className="edu-faq-section">
+        <div className="container">
+          <div className="edu-faq-grid">
+            <motion.div {...reveal}>
+              <div className="micro-label">
+                <span className="micro-star">
+                  <Asterisk size={14} strokeWidth={2.8} />
+                </span>
+                Education &amp; Languages
+              </div>
+              <h2 className="section-heading" style={{ marginBottom: 32 }}>
+                ACADEMIC <span className="muted-word">BASE.</span>
+              </h2>
+              <div>
+                {EDUCATION.map((edu) => (
+                  <div key={edu.degree} className="edu-row">
+                    <div>
+                      <div className="edu-deg">{edu.degree}</div>
+                      <div className="edu-school">{edu.school}</div>
+                    </div>
+                    <div className="edu-right">
+                      <div className="edu-year">{edu.year}</div>
+                      <div className="edu-city">{edu.city}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="lang-row">
+                {LANGUAGES.map((lang) => (
+                  <span key={lang} className="pill-tag">
+                    {lang}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div {...reveal}>
+              <div className="micro-label">
+                <span className="micro-star">
+                  <Asterisk size={14} strokeWidth={2.8} />
+                </span>
+                Quick Answers
+              </div>
+              <h2 className="section-heading" style={{ marginBottom: 32 }}>
+                FREQUENT <span className="muted-word">FAQ.</span>
+              </h2>
+              <div>
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={faq.q} className="faq-item">
+                      <button
+                        type="button"
+                        className="faq-trigger"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      >
+                        <span>{faq.q}</span>
+                        <span className={`faq-icon ${isOpen ? "open" : ""}`}>
+                          <Plus size={18} strokeWidth={2.5} />
+                        </span>
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ overflow: "hidden" }}
+                          >
+                            <div className="faq-answer">{faq.a}</div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ CONTACT CTA BANNER WITH FORM ═══ */}
+      <section id="contact" className="cta-wrap">
+        <div className="container">
+          <div className="cta-banner">
+            <div className="form-card">
+              <h3>Reach Out to Me</h3>
+              <p>Send a message directly or copy my email on the right.</p>
+              <form onSubmit={handleFormSubmit}>
+                <div className="form-field">
+                  <label htmlFor="name">Name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    value={formState.name}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, name: e.target.value }))
+                    }
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="email">Email</label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    value={formState.email}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, email: e.target.value }))
+                    }
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="message">Message</label>
+                  <textarea
+                    id="message"
+                    rows={3}
+                    required
+                    placeholder="Tell me about the role or project..."
+                    value={formState.message}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, message: e.target.value }))
+                    }
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="form-submit"
+                  disabled={formStatus === "sending"}
+                >
+                  {formStatus === "sending"
+                    ? "Sending..."
+                    : formStatus === "sent"
+                      ? "Message Sent ✓"
+                      : "Send Message →"}
+                </button>
+                {formStatus === "sent" && (
+                  <p className="form-feedback success">
+                    Thanks! Your message was sent directly to my inbox.
+                  </p>
+                )}
+                {formStatus === "error" && (
+                  <p className="form-feedback error">{formError}</p>
+                )}
+              </form>
+            </div>
+
+            <motion.div className="cta-copy" {...reveal}>
+              <h2>
+                LET&apos;S
+                <br />
+                CREATE
+                <br />
+                TOGETHER.
+              </h2>
+              <p>
+                Open to Applied AI, LLM agent engineering, and full-stack
+                opportunities. Reach out by email, phone, or LinkedIn.
+              </p>
+              <div className="cta-quick">
+                <button
+                  type="button"
+                  className="orange-arrow-btn invert"
+                  style={{ textTransform: "none", letterSpacing: "0.01em" }}
+                  onClick={handleCopyEmail}
+                >
+                  {emailCopied ? <Check size={14} /> : <Copy size={14} />}
+                  {emailCopied ? "Copied!" : CONTACT.email}
+                </button>
+                <a href={CONTACT.phoneHref} className="orange-arrow-btn">
+                  <Phone size={14} />
+                  {CONTACT.phone}
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+      </main>
+
+      {/* ═══ FOOTER ═══ */}
+      <footer className="site-footer">
+        <div className="container">
+          <div className="footer-top">
+            <div>
+              <div className="micro-label" style={{ marginBottom: 4 }}>
+                <span className="micro-star">
+                  <Asterisk size={14} strokeWidth={2.8} />
+                </span>
+                Applied AI Developer
+              </div>
+              <p className="footer-bio">
+                Building reliable LLM agents, RAG systems, voice assistants, and
+                full-stack web apps in TypeScript, Python, and Next.js.
+              </p>
+              <div className="footer-contact-links">
+                <a href={`mailto:${CONTACT.email}`}>
+                  <Mail size={14} style={{ display: "inline", marginRight: 6 }} />
+                  {CONTACT.email}
+                </a>
+                <a href={CONTACT.phoneHref}>
+                  <Phone size={14} style={{ display: "inline", marginRight: 6 }} />
+                  {CONTACT.phone}
+                </a>
               </div>
             </div>
 
             <div>
-              <p className="hero-meta font-pixel">ROLE: APPLIED AI & FULL-STACK</p>
-              <p className="hero-description font-vt">
-                I am a developer specializing in Python backends, React frontends, and integrating local Large Language Models into robust applications. I build the systems that power intelligent bots, mobile apps, and agentic workflows.
-              </p>
-
-              <a href="#projects" className="action-btn">
-                VIEW PROJECTS
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <div className="divider">
-          <div className="divider-ball"></div>
-        </div>
-
-        {/* API INSERT SECTION */}
-        <APIInsert />
-
-        <div className="divider">
-          <div className="divider-ball"></div>
-        </div>
-
-        {/* PROJECTS SECTION */}
-        <section id="projects" style={{ padding: '40px 0' }}>
-          <div style={{ textAlign: 'center' }}>
-            <div className="section-header">
-              <h2 className="section-title font-pixel">SELECTED WORK</h2>
-            </div>
-          </div>
-
-          <div className="level-grid">
-            {projectsData.map((project, i) => (
-              <div key={i} className="project-card dialog-box">
-                <div style={{ flexGrow: 1 }}>
-                  <h3 className="project-title font-pixel">{project.title}</h3>
-                  <p className="project-summary font-vt">{project.summary}</p>
-                </div>
-
-                <div className="project-meta font-vt">
-                  <div>
-                    <div className="meta-label">Domain</div>
-                    <div className="meta-value">{project.subtitle}</div>
-                  </div>
-                  <div>
-                    <div className="meta-label">Tech</div>
-                    <div className="meta-value">{project.stack}</div>
-                  </div>
-                </div>
-
-                {project.href ? (
-                  <a href={project.href} target="_blank" rel="noreferrer" className="play-btn">
-                    VIEW ENTRY <ExternalLink size={14} />
-                  </a>
-                ) : (
-                  <div className="play-btn" style={{ background: 'var(--border-strong)', cursor: 'default', display: 'inline-block', textAlign: 'center' }}>
-                    FREELANCE
-                  </div>
-                )}
+              <div className="footer-col-title">Navigation</div>
+              <div className="footer-col-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#experience">Experience</a>
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
 
-        <div className="divider">
-          <div className="divider-ball"></div>
-        </div>
-
-        {/* EXPERIENCE SECTION */}
-        <section id="experience" style={{ padding: '40px 0' }}>
-          <div style={{ textAlign: 'center' }}>
-            <div className="section-header">
-              <h2 className="section-title font-pixel">EXPERIENCE</h2>
+            <div>
+              <div className="footer-col-title">Socials</div>
+              <div className="footer-col-links">
+                <a href={CONTACT.github} target="_blank" rel="noreferrer">
+                  GitHub ↗
+                </a>
+                <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn ↗
+                </a>
+                <a href={CONTACT.gmailHref} target="_blank" rel="noreferrer">
+                  Email ↗
+                </a>
+              </div>
             </div>
           </div>
 
-          <div>
-            {experienceData.map((job, i) => (
-              <div key={i} className="exp-item dialog-box">
-                <div className="exp-header">
-                  <div>
-                    <h3 className="exp-role font-pixel">{job.role}</h3>
-                    <p className="exp-company font-vt">@ {job.company}</p>
-                  </div>
-                  <div className="exp-date font-vt">{job.date}</div>
-                </div>
-                <ul className="exp-points font-vt">
-                  {job.points.map((point, idx) => (
-                    <li key={idx}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="footer-wordmark">
+            Bimal<sup>®</sup>
           </div>
-        </section>
+        </div>
 
-      </main>
-
-      <footer style={{ padding: '40px 0', textAlign: 'center', borderTop: '8px solid var(--border-strong)', marginTop: '80px', backgroundColor: 'var(--panel-bg)' }}>
-        <div className="container">
-          <div className="social-links" style={{ justifyContent: 'center', marginBottom: '24px' }}>
-            <a href={githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub Profile" className="social-link"><GithubIcon size={24} /></a>
-            <a href={linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn Profile" className="social-link"><LinkedinIcon size={24} /></a>
-            <a href={emailUrl} target="_blank" rel="noreferrer" aria-label="Email Contact" className="social-link"><Mail size={24} /></a>
+        <div className="footer-bar">
+          <div className="container footer-bar-inner">
+            <span>© {new Date().getFullYear()} Bimal P.B. All rights reserved.</span>
+            <span>Mangaluru, India · Applied AI Developer</span>
           </div>
-          <p className="font-pixel" style={{ color: 'var(--text-secondary)', fontSize: '0.6rem', lineHeight: '2' }}>
-            © {new Date().getFullYear()} BIMAL P.B.
-          </p>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
