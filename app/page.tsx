@@ -29,6 +29,7 @@ const CONTACT = {
     "https://mail.google.com/mail/?view=cm&fs=1&to=bimalpb123@gmail.com",
   linkedin: "https://www.linkedin.com/in/bimalpb/",
   github: "https://github.com/Bimal-Prakash",
+  resume: "/Bimal-Resume.pdf",
   location: "Mangaluru, India",
 };
 
@@ -132,6 +133,7 @@ const PROJECTS: Project[] = [
     stack: ["React Native", "TypeScript", "ML Kit", "Gemini"],
     bullets: [
       "Built a mobile companion app for Hajj and Umrah pilgrims combining 3 AI flows: a Gemini chatbot, offline translation, and camera text OCR.",
+      "Designed offline-first translation and on-device camera text capture with ML Kit so pilgrims can use core tools without reliable mobile data.",
     ],
     arch: [
       { label: "Camera / Text Input" },
@@ -172,7 +174,7 @@ const EXPERIENCE = [
     date: "08/2026 — Present",
     location: "Mangaluru",
     points: [
-      "Build features for a campus placement system in TypeScript and Next.js, working in a shared codebase.",
+      "Building features for a campus placement system in TypeScript and Next.js, working in a shared codebase.",
       "Built an email template editor with placeholders, scheduled sending, and message history for recruiters, plus offer workflows and three hiring reports with automated tests.",
       "Built initial versions of Python tools collecting tech jobs and coding questions, plus a course finder storing results from several learning sites in PostgreSQL.",
     ],
@@ -184,15 +186,17 @@ const EXPERIENCE = [
     location: "Mangaluru",
     points: [
       "Built a code analyzer that runs and checks solutions across 5 languages (C, C++, Java, JavaScript, and Python), with LLM feedback on time and space complexity.",
+      "Added IDE-style coding assistance and algorithm evaluation workflows to help learners review solution quality and performance.",
     ],
   },
   {
     company: "MindMatrix.io",
     role: "Android Developer Intern",
     date: "02/2026 — 05/2026",
-    location: "Bengaluru",
+    location: "Bengaluru · Remote",
     points: [
-      "Built SmartTODO, a shared task app in Kotlin with Supabase, real-time sync, invite links, and daily reminders.",
+      "Built SmartTODO, a shared task app in Kotlin with Supabase (PostgreSQL), real-time sync, invite links, and daily reminders.",
+      "Implemented deep-link task sharing and collaborative multi-user updates with automated reminder scheduling.",
     ],
     link: { label: "View SmartTODO", href: "https://smarttodo-self.vercel.app/" },
   },
@@ -206,11 +210,11 @@ const SKILL_COLUMNS = [
       "LangGraph",
       "LLM APIs (Gemini, Groq)",
       "Ollama",
+      "RAG & ChromaDB",
+      "LiveKit",
       "Tool Calling",
-      "RAG",
-      "Vector Databases",
       "Speech (STT / TTS)",
-      "Agent Testing",
+      "Agent Evaluation",
     ],
   },
   {
@@ -235,7 +239,7 @@ const SKILL_COLUMNS = [
   {
     idx: "04",
     title: "Tools",
-    items: ["Git", "GitHub Actions (CI)", "Automated Testing"],
+    items: ["Git", "GitHub Actions (CI)", "Test Automation & Evals"],
   },
 ];
 
@@ -468,6 +472,14 @@ export default function Home() {
           <a href="#contact" className="nav-link">
             Contact
           </a>
+          <a
+            href={CONTACT.resume}
+            target="_blank"
+            rel="noreferrer"
+            className="nav-link"
+          >
+            Resume
+          </a>
         </nav>
 
         <button
@@ -572,6 +584,14 @@ export default function Home() {
                       className="curtain-social-btn"
                     >
                       LinkedIn <ArrowUpRight size={13} />
+                    </a>
+                    <a
+                      href={CONTACT.resume}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="curtain-social-btn"
+                    >
+                      Resume <ArrowUpRight size={13} />
                     </a>
                   </div>
                 </div>
@@ -819,9 +839,10 @@ export default function Home() {
               <p className="impact-copy">
                 AI and Data Science graduate who builds LLM agents and tests how
                 they handle wrong answers, prompt injection, and model failures.
-                About a year of work experience in TypeScript, JavaScript, and
-                Python at Shiktra Technologies and MindMatrix — building voice
-                agents and document Q&amp;A systems.
+                About a year of full-stack and AI internship experience in
+                TypeScript, JavaScript, and Python at Shiktra Technologies and
+                MindMatrix — alongside independent projects across voice agents
+                and grounded document Q&amp;A systems.
               </p>
 
               <div className="stats-strip">
@@ -1133,7 +1154,7 @@ export default function Home() {
                 Quick Answers
               </div>
               <h2 className="section-heading" style={{ marginBottom: 32 }}>
-                FREQUENT <span className="muted-word">FAQ.</span>
+                COMMON <span className="muted-word">QUESTIONS.</span>
               </h2>
               <div>
                 {FAQS.map((faq, idx) => {
@@ -1264,6 +1285,14 @@ export default function Home() {
                   {emailCopied ? <Check size={14} /> : <Copy size={14} />}
                   {emailCopied ? "Copied!" : CONTACT.email}
                 </button>
+                <a
+                  href={CONTACT.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="orange-arrow-btn invert"
+                >
+                  Resume <ArrowUpRight size={14} />
+                </a>
                 <a href={CONTACT.phoneHref} className="orange-arrow-btn">
                   <Phone size={14} />
                   {CONTACT.phone}
@@ -1310,6 +1339,7 @@ export default function Home() {
                 <a href="#work">Work</a>
                 <a href="#process">Process</a>
                 <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
               </div>
             </div>
 
@@ -1324,6 +1354,9 @@ export default function Home() {
                 </a>
                 <a href={CONTACT.gmailHref} target="_blank" rel="noreferrer">
                   Email ↗
+                </a>
+                <a href={CONTACT.resume} target="_blank" rel="noreferrer">
+                  Resume ↗
                 </a>
               </div>
             </div>
