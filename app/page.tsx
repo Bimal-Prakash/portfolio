@@ -46,6 +46,7 @@ const STACK_MARQUEE = [
   "ChromaDB",
   "Supabase",
   "LiveKit",
+  "PySide6",
   "React Native",
 ];
 
@@ -104,6 +105,26 @@ const PROJECTS: Project[] = [
   },
   {
     num: "003",
+    title: "IsleGlass",
+    tag: "Windows Utility",
+    shortRole: "/Desktop App",
+    previewLine: "Dynamic Island for Windows 10/11 with PySide6 & Win32/WinRT",
+    note: "Built with a friend · Formerly LiquidIsland",
+    stack: ["Python", "PySide6", "WinRT / Win32", "PyInstaller", "GitHub Actions"],
+    bullets: [
+      "Built a Dynamic Island for Windows 10/11 as a 36px hover-expandable pill with 10 modules — live media & synced lyrics, IsleDrop file tray with native Windows Share, volume/brightness, Wi-Fi/Bluetooth, focus timer, and Energy Saver.",
+      "Added Liquid Glass & OLED Black themes, Mac Notch merge, multi-monitor support, 3 headless unit-test suites, and automated GitHub Actions CI building signed-hash Windows executables.",
+    ],
+    arch: [
+      { label: "Win32 / WinRT APIs" },
+      { label: "10 Modular Panels", highlight: true },
+      { label: "PySide6 Glass UI" },
+      { label: "CI + .exe Release" },
+    ],
+    href: "https://github.com/Bimal-Prakash/liquidisland",
+  },
+  {
+    num: "004",
     title: "AI Video Interviewer",
     tag: "Voice AI",
     shortRole: "/Interview Bot",
@@ -123,13 +144,12 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    num: "004",
+    num: "005",
     title: "Huda Al-Manasik",
     tag: "Mobile AI",
     shortRole: "/React Native",
     previewLine: "AI chatbot, offline translation & camera OCR",
-    note: "Freelance project · Cannot be shared publicly",
-    statusLabel: "Freelance · Private",
+    note: "Freelance project",
     stack: ["React Native", "TypeScript", "ML Kit", "Gemini"],
     bullets: [
       "Built a mobile companion app for Hajj and Umrah pilgrims combining 3 AI flows: a Gemini chatbot, offline translation, and camera text OCR.",
@@ -141,6 +161,7 @@ const PROJECTS: Project[] = [
       { label: "Gemini AI Assistant" },
       { label: "Multilingual Output" },
     ],
+    href: "https://github.com/Bimal-Prakash/HajjGuide",
   },
 ];
 
@@ -468,7 +489,7 @@ export default function Home() {
             About
           </a>
           <a href="#work" className="nav-link">
-            Work<span className="nav-link-count">(04)</span>
+            Work<span className="nav-link-count">(05)</span>
           </a>
           <a href="#experience" className="nav-link">
             Experience<span className="nav-link-count">(03)</span>
@@ -851,8 +872,8 @@ export default function Home() {
 
               <div className="stats-strip">
                 <div>
-                  <div className="stat-value">04</div>
-                  <div className="stat-label">AI Agent Projects</div>
+                  <div className="stat-value">05</div>
+                  <div className="stat-label">Featured Projects</div>
                 </div>
                 <div>
                   <div className="stat-value">~1yr</div>
@@ -884,7 +905,7 @@ export default function Home() {
                 Selected Work
               </div>
               <h2 className="section-heading">
-                MY <span className="muted-word">AI AGENT</span> PROJECTS.
+                MY <span className="muted-word">FEATURED</span> PROJECTS.
               </h2>
             </div>
             <a
