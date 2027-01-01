@@ -150,6 +150,7 @@ const PROJECTS: Project[] = [
     shortRole: "/React Native",
     previewLine: "AI chatbot, offline translation & camera OCR",
     note: "Freelance project",
+    statusLabel: "Freelance",
     stack: ["React Native", "TypeScript", "ML Kit", "Gemini"],
     bullets: [
       "Built a mobile companion app for Hajj and Umrah pilgrims combining 3 AI flows: a Gemini chatbot, offline translation, and camera text OCR.",
@@ -161,7 +162,6 @@ const PROJECTS: Project[] = [
       { label: "Gemini AI Assistant" },
       { label: "Multilingual Output" },
     ],
-    href: "https://github.com/Bimal-Prakash/HajjGuide",
   },
 ];
 
