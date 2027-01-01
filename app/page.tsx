@@ -577,7 +577,12 @@ export default function Home() {
               >
                 <div>
                   <div className="curtain-info-label">Email</div>
-                  <a href={`mailto:${CONTACT.email}`} className="curtain-info-val">
+                  <a
+                    href={CONTACT.gmailHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="curtain-info-val"
+                  >
                     {CONTACT.email}
                   </a>
                 </div>
@@ -1345,7 +1350,11 @@ export default function Home() {
                 full-stack web apps in TypeScript, Python, and Next.js.
               </p>
               <div className="footer-contact-links">
-                <a href={`mailto:${CONTACT.email}`}>
+                <a
+                  href={CONTACT.gmailHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <Mail size={14} style={{ display: "inline", marginRight: 6 }} />
                   {CONTACT.email}
                 </a>
