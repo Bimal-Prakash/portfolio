@@ -494,7 +494,7 @@ a.curtain-info-val:hover {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 22px 44px rgba(72, 18, 2, 0.28)) contrast(1.03)
+  filter: drop-shadow(0 22px 44px rgba(72, 18, 2, 0.24)) contrast(1.03)
     saturate(1.02) sepia(0.08) hue-rotate(-3deg);
   user-select: none;
 }
